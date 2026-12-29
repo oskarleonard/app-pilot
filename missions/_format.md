@@ -153,8 +153,9 @@ Distinguished by what decides the work and what the engine is FOR:
   (optionally) fix the clear ones → PR. The original QA-tester loop; the engine
   is the eyes that find defects.
 - `scenario-exec.md` — **regression-verify** a predefined scenario corpus; one
-  verdict per scenario; write the run log back. No code changes; the corpus
-  decides what, the engine drives it.
+  verdict per execution of a scenario (once, or once per platform); write the
+  run log back. No code changes; the corpus decides what, the engine drives
+  it.
 - `feature-dev.md` — **build** ONE feature from a spec; prove each acceptance
   criterion live (the engine is the proof gate) → PR. Code-producing.
 - `improvement.md` — **triage + work** a KNOWN backlog of non-bug improvements
