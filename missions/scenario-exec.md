@@ -26,22 +26,29 @@ them; nothing here is hardcoded):
 A session executes the platforms whose rigs it drives: one rig, or several
 (a cross-surface session).
 
-- **One rig.** The scenarios that list its platform run; the others are
-  SKIPPED(other-platform). In a scenario that lists several platforms, a step
-  that names a platform this session does not drive is
-  SKIPPED(other-platform), and so is every Expected check or Negative case
-  that needs it; the rest runs.
+- **One rig.** The scenarios that list its platform run, starting on that
+  rig; the others are SKIPPED(other-platform).
 - **Several rigs.** Every scenario that lists a platform the session drives
-  runs. One that lists a single such platform runs there. One that lists
+  runs. One that lists a single such platform starts there. One that lists
   several:
-  - *Some step names a platform* → ONE execution. Each step runs on the
-    platform it names; a step that names several runs on each. A step that
-    names none runs on the platform of the last step in the same scenario
-    that named one, and on the invoker's default platform before any step
-    has. Nothing carries over between scenarios.
+  - *Some step names a platform* → ONE execution, starting on the invoker's
+    default platform.
   - *No step names a platform* → the scenario has to hold on each: one
     execution per platform, logged with the platform after the ID
     (`<id> [web]`, `<id> [mobile]`).
+- **Where a step runs.** On the platform it names; a step that names several
+  runs on each. A step that names none runs on the platform of the last step
+  in the same scenario that named one — also when that step was skipped —
+  and where the execution started before any step has. Nothing carries over
+  between scenarios.
+- **A step on a platform the session does not drive** is
+  SKIPPED(other-platform), whether it names that platform or inherits it,
+  and so is every Expected check or Negative case that needs it. The rest
+  runs.
+- **A step that names a platform the scenario does not list** runs there
+  when the session drives that platform, and is skipped as above when it
+  does not. The platform field selects the scenario and says where it has to
+  hold; it does not limit which rigs its steps use.
 - **Checks go where their result shows.** An Expected check or Negative case
   is asserted on the platform it names; when it names none, on the platform
   that ran the step producing it.
