@@ -43,8 +43,8 @@ A session executes the platforms whose rigs it drives: one rig, or several
   between scenarios.
 - **A step on a platform the session does not drive** is
   SKIPPED(other-platform), whether it names that platform or inherits it,
-  and so is every Expected check or Negative case that needs it. The rest
-  runs.
+  and so is every step, Expected check or Negative case that depends on it
+  (§ Rails: a skip carries forward). The rest runs.
 - **A step that names a platform the scenario does not list** runs there
   when the session drives that platform, and is skipped as above when it
   does not. The platform field selects the scenario and says where it has to
@@ -83,6 +83,12 @@ On top of them:
   the failing observation + a minimal repro note. Ambiguity (precondition
   impossible, role unavailable, flow blocked by the environment) is
   SKIPPED(reason) — never a guessed verdict.
+- **A skip carries forward**: a step that depends on a skipped step — it
+  needs the record that step creates, or the state or screen it leaves — is
+  skipped too, with the same reason, and so are the Expected checks and
+  Negative cases that need either step. It is never FAIL(step N
+  unreachable): nothing that ran failed. Steps and checks that do not depend
+  on the skipped step still run.
 - **Preconditions are setup, not findings**: build them through the app when
   possible; impossible in this environment → SKIPPED(precondition) with the
   reason.
@@ -129,6 +135,8 @@ On top of them:
       that cannot be performed
       (unfindable element, gesture limitation) → FAIL(step N unreachable) if
       the step is the subject, else SKIPPED(not-automatable-here); log which.
+      A step that depends on a skipped step is neither: it takes that step's
+      skip (§ Rails: a skip carries forward).
    c. Expected (+ Negative cases) → assert each with evidence.
    d. Verdict + notes into the run log immediately (the log grows as you go —
       a crashed session loses nothing).
